@@ -36,8 +36,8 @@
 
   <section class="hero-video-section">
     <div class="shorts-wrapper">
-      <video controls playsinline autoplay muted loop preload="metadata">
-        <source src="shorts.mp4" type="video/mp4">
+      <video id="shortsVideoPlayer" controls playsinline preload="metadata">
+        <source src="shorts.mp4#t=0.1" type="video/mp4">
         브라우저가 동영상을 지원하지 않습니다.
       </video>
     </div>
@@ -113,6 +113,7 @@
     const toggleBtn = document.getElementById('toggleDetailBtn');
     const detailBox = document.getElementById('detailVideoBox');
     const detailVideo = document.getElementById('detailVideoPlayer');
+    const shortsVideo = document.getElementById('shortsVideoPlayer');
 
     if (toggleBtn && detailBox) {
       toggleBtn.addEventListener('click', () => {
@@ -120,6 +121,7 @@
         if (isHidden) {
           detailBox.style.display = 'block';
           toggleBtn.textContent = '▲ 상세 동영상 닫기';
+          if (shortsVideo) shortsVideo.pause();
           if (detailVideo) detailVideo.play();
         } else {
           detailBox.style.display = 'none';
