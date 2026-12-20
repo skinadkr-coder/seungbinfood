@@ -21,16 +21,40 @@
     .pdf-bar a:active{transform:scale(.98)}
     .pdf-bar b{font-size:16px;font-weight:800}
     .pdf-bar small{font-size:12px;font-weight:600;color:#cbd5e1}
+
+    .hero-video-section{max-width:480px;margin:0 auto;padding:16px;text-align:center}
+    .shorts-wrapper{width:100%;max-width:360px;margin:0 auto 16px;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15);background:#000}
+    .shorts-wrapper video{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover}
+    .btn-detail-video{display:inline-block;width:100%;max-width:360px;padding:14px 20px;font-size:16px;font-weight:700;color:#fff;background-color:#2c3e50;border:none;border-radius:10px;cursor:pointer;transition:background-color .2s}
+    .btn-detail-video:hover{background-color:#1a252f}
+    .detail-video-box{margin-top:16px;border-radius:12px;overflow:hidden;background:#000}
+    .detail-video-box video{width:100%;display:block}
   </style>
 </head>
 <body>
   <h1 class="sr">대리점·제휴 제안</h1>
 
-  <div class="player">
-    <video controls playsinline webkit-playsinline preload="metadata" title="대리점·제휴 제안 영상">
-      <source src="partner_video.mp4.mp4" type="video/mp4">
-    </video>
-  </div>
+  <section class="hero-video-section">
+    <div class="shorts-wrapper">
+      <video controls playsinline autoplay muted loop preload="metadata">
+        <source src="shorts.mp4" type="video/mp4">
+        브라우저가 동영상을 지원하지 않습니다.
+      </video>
+    </div>
+
+    <div class="detail-video-action">
+      <button type="button" id="toggleDetailBtn" class="btn-detail-video">
+        ▶ 상세 동영상 보기
+      </button>
+    </div>
+
+    <div id="detailVideoBox" class="detail-video-box" style="display: none;">
+      <video id="detailVideoPlayer" controls playsinline preload="none">
+        <source src="partner_video.mp4.mp4" type="video/mp4">
+        브라우저가 동영상을 지원하지 않습니다.
+      </video>
+    </div>
+  </section>
 
   <div class="slides">
     <figure>
@@ -85,5 +109,25 @@
       <small>partner_proposal.pdf</small>
     </a>
   </div>
+  <script>
+    const toggleBtn = document.getElementById('toggleDetailBtn');
+    const detailBox = document.getElementById('detailVideoBox');
+    const detailVideo = document.getElementById('detailVideoPlayer');
+
+    if (toggleBtn && detailBox) {
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = detailBox.style.display === 'none';
+        if (isHidden) {
+          detailBox.style.display = 'block';
+          toggleBtn.textContent = '▲ 상세 동영상 닫기';
+          if (detailVideo) detailVideo.play();
+        } else {
+          detailBox.style.display = 'none';
+          toggleBtn.textContent = '▶ 상세 동영상 보기';
+          if (detailVideo) detailVideo.pause();
+        }
+      });
+    }
+  </script>
 </body>
 </html>
